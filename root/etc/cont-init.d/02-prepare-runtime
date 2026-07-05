@@ -1,0 +1,6 @@
+#!/command/with-contenv bash
+
+mkdir -p "$XDG_RUNTIME_DIR"
+dbus-uuidgen --ensure
+chown -R pw:pw /home/pw "$XDG_RUNTIME_DIR"
+chmod 0700 "$XDG_RUNTIME_DIR"

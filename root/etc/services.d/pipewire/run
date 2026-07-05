@@ -1,0 +1,9 @@
+#!/command/with-contenv bash
+
+if [ "$USE_HOST_DBUS" != "1" ]; then
+    while [ ! -S "/pipewire/bus" ]; do
+        sleep 0.1
+    done
+fi
+
+exec setpriv --reuid pw --regid pw --init-groups --inh-caps +sys_nice --ambient-caps +sys_nice pipewire

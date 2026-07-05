@@ -1,0 +1,7 @@
+#!/command/with-contenv bash
+
+if [ "$USE_HOST_DBUS" = "1" ]; then
+    exec sleep infinity
+else
+    exec s6-setuidgid pw dbus-daemon --session --nofork --address="$DBUS_SESSION_BUS_ADDRESS"
+fi

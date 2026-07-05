@@ -1,0 +1,20 @@
+services:
+  pipewire:
+    build: .
+    container_name: pipewire
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - USE_HOST_DBUS=0
+      - ENABLE_PULSE=1
+    cap_add:
+      - SYS_NICE
+      - IPC_LOCK
+    ulimits:
+      rtprio: 95
+      memlock: -1
+    volumes:
+      - ./pipewire-runtime:/pipewire # Pipewire/pulse sockets
+      - /run/udev:/run/udev:ro # If using ALSA
+    devices:
+      - /dev/snd:/dev/snd # If using ALSA

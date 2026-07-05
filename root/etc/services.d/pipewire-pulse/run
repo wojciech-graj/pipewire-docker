@@ -1,0 +1,11 @@
+#!/command/with-contenv bash
+
+if [ "$ENABLE_PULSE" != "1" ]; then
+    exec sleep infinity
+fi
+
+while [ ! -S "$XDG_RUNTIME_DIR/pipewire-0" ]; do
+    sleep 0.1
+done
+
+exec setpriv --reuid pw --regid pw --init-groups --inh-caps +sys_nice --ambient-caps +sys_nice pipewire-pulse
