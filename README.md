@@ -2,6 +2,8 @@
 
 Run a PipeWire server in Docker, that can either be fully isolated or communicate directly with the host's ALSA, with an optional PulseAudio interface.
 
+See [wojciech-graj/bluez-speaker-docker](https://github.com/wojciech-graj/bluez-speaker-docker) for an example of using this to create a bluetooth speaker.
+
 ## Why?
 
 The entire point of containerization is to require as little as possible from the host, so when deploying containers that use PulseAudio or PipeWire for audio playback on a headless system, there's no good reason to require the audio server to be installed on the host. By running it in a container, we reduce the setup needed when migrating to a new system.
@@ -10,6 +12,7 @@ The entire point of containerization is to require as little as possible from th
 
 ```yaml
   pipewire:
+    image: wgraj/pipewire:latest
     container_name: pipewire
     environment:
       - PUID=1000
@@ -35,9 +38,10 @@ PULSE_SERVER="unix:$(pwd)/pipewire-runtime/pulse/native" paplay /usr/share/sound
 
 ## Configuration
 
-| Variable        | Value   | Default | Explanation                                                                   |
-|-----------------|---------|---------|-------------------------------------------------------------------------------|
-| `PUID`          | Numeric | `1000`  | Unix UID for the container user.                                              |
-| `PGID`          | Numeric | `1000`  | Unix GID for the container user.                                              |
-| `USE_HOST_DBUS` | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/bus` volume. |
-| `ENABLE_PULSE`  | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.    |
+| Variable         | Value   | Default | Explanation                                                                   |
+|------------------|---------|---------|-------------------------------------------------------------------------------|
+| `PUID`           | Numeric | `1000`  | Unix UID for the container user.                                              |
+| `PGID`           | Numeric | `1000`  | Unix GID for the container user.                                              |
+| `USE_HOST_DBUS`  | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/bus` volume. |
+| `ENABLE_PULSE`   | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.    |
+| `BLUETOOTH_A2DP` | `0`/`1` | `0`     | Configure PipeWire to be a speaker instead of a headset over Bluetooth.       |

@@ -12,15 +12,16 @@ ENV PUID=1000 \
     DBUS_SESSION_BUS_ADDRESS="unix:path=/pipewire/bus"
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    pipewire \
-    wireplumber \
-    pipewire-pulse \
-    dbus \
     alsa-utils \
-    xz-utils \
-    wget \
     ca-certificates \
+    dbus \
+    libspa-0.2-bluetooth \
+    pipewire \
+    pipewire-pulse \
     util-linux \
+    wget \
+    wireplumber \
+    xz-utils \
     && rm -rf /var/lib/apt/lists/*
 
 RUN wget -qO /tmp/s6-overlay-noarch.tar.xz "https://github.com/just-containers/s6-overlay/releases/download/v${S6_OVERLAY_VERSION}/s6-overlay-noarch.tar.xz" && \
