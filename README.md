@@ -38,10 +38,10 @@ PULSE_SERVER="unix:$(pwd)/pipewire-runtime/pulse/native" paplay /usr/share/sound
 
 ## Configuration
 
-| Variable         | Value   | Default | Explanation                                                                   |
-|------------------|---------|---------|-------------------------------------------------------------------------------|
-| `PUID`           | Numeric | `1000`  | Unix UID for the container user.                                              |
-| `PGID`           | Numeric | `1000`  | Unix GID for the container user.                                              |
-| `USE_HOST_DBUS`  | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/bus` volume. |
-| `ENABLE_PULSE`   | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.    |
-| `BLUETOOTH_A2DP` | `0`/`1` | `0`     | Configure PipeWire to be a speaker instead of a headset over Bluetooth.       |
+| Variable         | Value   | Default | Explanation                                                                            |
+|------------------|---------|---------|----------------------------------------------------------------------------------------|
+| `PUID`           | Numeric | `1000`  | Unix UID for the container user.                                                       |
+| `PGID`           | Numeric | `1000`  | Unix GID for the container user.                                                       |
+| `USE_HOST_DBUS`  | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/pipewire/bus` volume. |
+| `ENABLE_PULSE`   | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.             |
+| `BLUETOOTH_A2DP` | `0`/`1` | `0`     | Configure PipeWire to be a speaker instead of a headset over Bluetooth.                |
