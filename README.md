@@ -36,6 +36,14 @@ You can then test that it works by running the following on the host:
 PULSE_SERVER="unix:$(pwd)/pipewire-runtime/pulse/native" paplay /usr/share/sounds/alsa/Front_Center.wav
 ```
 
+## Usage
+
+To run an arbitrary pw-cli command, make an HTTP request to `$PORT/hooks/pw-cli`, e.g.
+
+```sh
+curl http://localhost:8503/hooks/pw-cli -d "i all"
+```
+
 ## Configuration
 
 | Variable         | Value   | Default | Explanation                                                                            |
@@ -45,3 +53,4 @@ PULSE_SERVER="unix:$(pwd)/pipewire-runtime/pulse/native" paplay /usr/share/sound
 | `USE_HOST_DBUS`  | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/pipewire/bus` volume. |
 | `ENABLE_PULSE`   | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.             |
 | `BLUETOOTH_A2DP` | `0`/`1` | `0`     | Configure PipeWire to be a speaker instead of a headset over Bluetooth.                |
+| `PORT`           | Numeric | `8503`  | The HTTP port that the webhook process listens on for pw-cli commands.                 |

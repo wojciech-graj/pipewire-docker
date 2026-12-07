@@ -1,0 +1,3 @@
+#!/bin/bash
+
+exec xargs --no-run-if-empty pw-cli < "${HOOK_ARGS}"

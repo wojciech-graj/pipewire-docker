@@ -3,13 +3,14 @@ FROM debian:trixie-slim
 ARG S6_OVERLAY_VERSION=3.2.3.0
 ARG TARGETARCH
 
-ENV PUID=1000 \
-    PGID=1000 \
-    HOME=/home/pw \
-    XDG_RUNTIME_DIR=/pipewire \
+ENV DBUS_SESSION_BUS_ADDRESS="unix:path=/pipewire/bus" \
     ENABLE_PULSE=1 \
+    HOME=/home/pw \
+    PGID=1000 \
+    PORT=8503 \
+    PUID=1000 \
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0 \
-    DBUS_SESSION_BUS_ADDRESS="unix:path=/pipewire/bus"
+    XDG_RUNTIME_DIR=/pipewire
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     alsa-utils \
@@ -19,6 +20,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     pipewire \
     pipewire-pulse \
     util-linux \
+    webhook \
     wget \
     wireplumber \
     xz-utils \

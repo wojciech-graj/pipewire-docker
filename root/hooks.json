@@ -1,0 +1,14 @@
+[
+  {
+    "id": "pw-cli",
+    "execute-command": "pw-cli-hook",
+    "pass-file-to-command": [
+      {
+        "name": "args",
+        "source": "raw-request-body"
+      }
+    ],
+    "include-command-output-in-response": true,
+    "include-command-output-in-response-on-error": true
+  }
+]
