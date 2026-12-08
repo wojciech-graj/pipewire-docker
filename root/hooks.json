@@ -1,7 +1,7 @@
 [
   {
-    "id": "pw-cli",
-    "execute-command": "pw-cli-hook",
+    "id": "wpctl",
+    "execute-command": "wpctl-hook",
     "pass-file-to-command": [
       {
         "name": "args",

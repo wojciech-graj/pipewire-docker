@@ -1,0 +1,3 @@
+#!/bin/bash
+
+exec xargs --no-run-if-empty wpctl < "${HOOK_ARGS}"

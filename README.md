@@ -38,10 +38,10 @@ PULSE_SERVER="unix:$(pwd)/pipewire-runtime/pulse/native" paplay /usr/share/sound
 
 ## Usage
 
-To run an arbitrary pw-cli command, make an HTTP request to `$PORT/hooks/pw-cli`, e.g.
+To run an arbitrary wpctl command, make an HTTP request to `$PORT/hooks/wpctl`, e.g.
 
 ```sh
-curl http://localhost:8503/hooks/pw-cli -d "i all"
+curl http://localhost:8503/hooks/wpctl -d "status"
 ```
 
 ## Configuration
@@ -53,4 +53,4 @@ curl http://localhost:8503/hooks/pw-cli -d "i all"
 | `USE_HOST_DBUS`  | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/pipewire/bus` volume. |
 | `ENABLE_PULSE`   | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.             |
 | `BLUETOOTH_A2DP` | `0`/`1` | `0`     | Configure PipeWire to be a speaker instead of a headset over Bluetooth.                |
-| `PORT`           | Numeric | `8503`  | The HTTP port that the webhook process listens on for pw-cli commands.                 |
+| `PORT`           | Numeric | `8503`  | The HTTP port that the webhook process listens on for wpctl commands.                 |
