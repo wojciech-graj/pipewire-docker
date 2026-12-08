@@ -46,11 +46,12 @@ curl http://localhost:8503/hooks/wpctl -d "status"
 
 ## Configuration
 
-| Variable         | Value   | Default | Explanation                                                                            |
-|------------------|---------|---------|----------------------------------------------------------------------------------------|
-| `PUID`           | Numeric | `1000`  | Unix UID for the container user.                                                       |
-| `PGID`           | Numeric | `1000`  | Unix GID for the container user.                                                       |
-| `USE_HOST_DBUS`  | `0`/`1` | `0`     | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/pipewire/bus` volume. |
-| `ENABLE_PULSE`   | `0`/`1` | `1`     | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.             |
-| `BLUETOOTH_A2DP` | `0`/`1` | `0`     | Configure PipeWire to be a speaker instead of a headset over Bluetooth.                |
-| `PORT`           | Numeric | `8503`  | The HTTP port that the webhook process listens on for wpctl commands.                 |
+| Variable              | Value   | Default                          | Explanation                                                                                                                                        |
+|-----------------------|---------|----------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `PUID`                | Numeric | `1000`                           | Unix UID for the container user.                                                                                                                   |
+| `PGID`                | Numeric | `1000`                           | Unix GID for the container user.                                                                                                                   |
+| `USE_HOST_DBUS`       | `0`/`1` | `0`                              | Use the host's dbus. Requires mounting the `/run/user/<UID>/bus:/pipewire/bus` volume.                                                             |
+| `ENABLE_PULSE`        | `0`/`1` | `1`                              | Run `pipewire-pulse` to provide a PulseAudio interface alongside PipeWire.                                                                         |
+| `BLUETOOTH_A2DP`      | `0`/`1` | `0`                              | Configure PipeWire to be a speaker instead of a headset over Bluetooth.                                                                            |
+| `PORT`                | Numeric | `8503`                           | The HTTP port that the webhook process listens on for wpctl commands.                                                                              |
+| `DEFAULT_SINK_VOLUME` | Numeric | `0.064` (40% on the cubic scale) | The default volume. See [device.routes.default-sink-volume](https://pipewire.pages.freedesktop.org/wireplumber/daemon/configuration/settings.html) |

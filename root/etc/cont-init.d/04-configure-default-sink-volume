@@ -1,0 +1,11 @@
+#!/command/with-contenv bash
+
+if [ -n "${DEFAULT_SINK_VOLUME}" ]; then
+    cat << EOF > /etc/wireplumber/wireplumber.conf.d/52-default-volume.conf
+wireplumber.settings = {
+  device.routes.default-sink-volume = ${DEFAULT_SINK_VOLUME}
+}
+EOF
+else
+    rm -f /etc/wireplumber/wireplumber.conf.d/52-default-volume.conf
+fi
